@@ -1,0 +1,52 @@
+
+
+Calisthanic-app : Backend and Frontend server start and stop shell script:
+
+Backend script: 
+
+cd /Users/javedshaikh/calisthenics-fitness-app/backend && source venv/bin/activate && uvicorn main:app --reload --port 8000
+
+
+Frontend script: 
+
+cd /Users/javedshaikh/calisthenics-fitness-app/frontend && npm run dev
+
+
+Checking both server are running or not: 
+
+sleep 3 && lsof -ti:8000 && echo "Backend is running on port 8000" || echo "Backend may still be starting..."
+
+
+lsof -ti:3000 && echo "Frontend is running on port 3000" || echo "Frontend may still be starting..."
+
+
+Backend: Running on http://localhost:8000
+Frontend: Running on http://localhost:3000
+
+
+# Stop backend
+lsof -ti:8000 | xargs kill -9
+
+# Stop frontend  
+lsof -ti:3000 | xargs kill -9
+
+
+
+-----
+
+Test your API key with curl command - 
+
+curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent?key=AIzaSyACsgb8M0p0VQGjUSkm-k8aQVMX70c5zHs" \
+  -H 'Content-Type: application/json' \
+  -X POST \
+  -d '{"contents":[{"parts":[{"text":"Say hello"}]}]}'
+
+
+models/gemini-3-pro-preview
+
+curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=AIzaSyACsgb8M0p0VQGjUSkm-k8aQVMX70c5zHs" \
+  -H 'Content-Type: application/json' \
+  -X POST \
+  -d '{"contents":[{"parts":[{"text":"Say hello"}]}]}'
+
+models/gemini-flash-latest
